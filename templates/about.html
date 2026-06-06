@@ -1,0 +1,139 @@
+{% extends 'base.html' %}
+
+{% block title %}Tentang — Sistem Rekomendasi Tanaman{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="text-center mb-5">
+        <h2 class="fw-bold">Tentang Proyek Ini</h2>
+        <p class="text-muted">Mengenal lebih dekat Sistem Rekomendasi Tanaman berbasis KNN</p>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-lg-10 mx-auto">
+            <!-- Tentang Proyek -->
+            <div class="card mb-4 border-0 shadow-sm" style="border-radius: var(--border-radius);">
+                <div class="card-body p-4">
+                    <h4>🌱 Tentang Proyek</h4>
+                    <p class="text-muted">
+                        Proyek ini adalah sistem rekomendasi tanaman pertanian berbasis machine learning yang dapat diakses melalui web browser. 
+                        Pengguna memasukkan data kondisi tanah dan cuaca, lalu sistem merekomendasikan jenis tanaman yang paling cocok untuk ditanam.
+                        Sistem ini dibangun menggunakan algoritma <strong>K-Nearest Neighbors (KNN)</strong> dengan pelatihan pada 
+                        <strong>Crop Recommendation Dataset</strong> berisi 2.200 sampel data.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Algoritma KNN -->
+            <div class="card mb-4 border-0 shadow-sm" style="border-radius: var(--border-radius);">
+                <div class="card-body p-4">
+                    <h4>🧠 Algoritma KNN — Konsep Dasar</h4>
+                    <p class="text-muted">
+                        <strong>K-Nearest Neighbors (KNN)</strong> adalah algoritma machine learning <em>instance-based learning</em> yang bekerja dengan 
+                        mencari <strong>K</strong> data pelatihan terdekat dari data uji berdasarkan metrik jarak (dalam proyek ini: <strong>Euclidean</strong>),
+                        kemudian melakukan <strong>voting mayoritas</strong> untuk menentukan kelas (jenis tanaman).
+                    </p>
+
+                    <h6 class="mt-3">Langkah Kerja KNN (sesuai Modul 9.3):</h6>
+                    <ol class="text-muted">
+                        <li><strong>Menentukan nilai K</strong> — jumlah tetangga terdekat yang akan pertimbangkan</li>
+                        <li><strong>Menghitung jarak</strong> — antara data input dan seluruh data latih menggunakan metrik jarak Euclidean</li>
+                        <li><strong>Menentukan K tetangga terdekat</strong> — data dengan jarak paling kecil diurutkan</li>
+                        <li><strong>Voting mayoritas</strong> — kelas yang paling sering muncul di K tetangga menjadi hasil prediksi (klasifikasi)</li>
+                        <li><strong>Memberikan hasil prediksi</strong> — label tanaman yang direkomendasikan beserta tingkat keyakinan</li>
+                    </ol>
+
+                    <h6 class="mt-3">Rumus Jarak Euclidean:</h6>
+                    <p class="font-monospace bg-light p-3 rounded" style="font-family: 'Courier New', monospace;">
+                        d(x, y) = √Σᵢ (xᵢ − yᵢ)²
+                    </p>
+                </div>
+            </div>
+
+            <!-- Cara Menentukan K Optimal -->
+            <div class="card mb-4 border-0 shadow-sm" style="border-radius: var(--border-radius);">
+                <div class="card-body p-4">
+                    <h4>🎯 Menentukan K Optimal (Elbow Method & Cross-Validation)</h4>
+                    <p class="text-muted">
+                        Nilai K optimum ditentukan dengan menguji K = 1 sampai 20 menggunakan <strong>Cross-Validation</strong> (CV = 5 fold). 
+                        Nilai K dengan akurasi CV tertinggi dipilih sebagai model akhir. Metode ini membantu menemukan titik 
+                        di mana penambahan K tidak lagi meningkatkan performa secara signifikan (sesuai Modul 9.4).
+                    </p>
+                    <div class="alert alert-success mt-3">
+                        <strong>Nilai K Optimal yang ditemukan: {{ model_info.best_k }}</strong> dengan Akurasi CV Terbaik: {{ "%.4f"|format(model_info.k_scores[model_info.best_k - 1]) }} 
+                        <br>Akurasi pada Data Test: <strong>{{ "%.2f"|format(model_info.accuracy * 100) }}%</strong>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Keunggulan & Kelemahan -->
+            <div class="card mb-4 border-0 shadow-sm" style="border-radius: var(--border-radius);">
+                <div class="card-body p-4">
+                    <h4>⚖️ Keunggulan & Kelemahan KNN</h4>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h6 class="text-success">Keunggulan (Modul 9.5)</h6>
+                            <ul class="text-muted">
+                                <li>Sederhana dan mudah diimplementasikan</li>
+                                <li>Tidak membutuhkan pelatihan model (lazy learner)</li>
+                                <li>Dapat menangani data non-linear</li>
+                                <li>Bisa digunakan untuk klasifikasi dan regresi</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <h6 class="text-danger">Kelemahan (Modul 9.5)</h6>
+                            <ul class="text-muted">
+                                <li>Lambat pada dataset besar</li>
+                                <li>Bergantung pada pemilihan K yang tepat</li>
+                                <li>Tidak efektif untuk data berdimensi tinggi (Curse of Dimensionality)</li>
+                                <li>Sensitif terhadap outlier dan fitur tidak relevan</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dataset Info -->
+            <div class="card mb-4 border-0 shadow-sm" style="border-radius: var(--border-radius);">
+                <div class="card-body p-4">
+                    <h4>📊 Informasi Dataset</h4>
+                    <ul class="text-muted">
+                        <li><strong>Sumber:</strong> Kaggle — Crop Recommendation Dataset</li>
+                        <li><strong>Jumlah Data:</strong> 2.200 baris</li>
+                        <li><strong>Fitur:</strong> 7 kolom numerik (N, P, K, temperature, humidity, ph, rainfall)</li>
+                        <li><strong>Target:</strong> 22 kelas tanaman (label)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Teknologi Stack -->
+            <div class="card mb-4 border-0 shadow-sm" style="border-radius: var(--border-radius);">
+                <div class="card-body p-4">
+                    <h4>🛠️ Teknologi Stack</h4>
+                    <div class="d-flex flex-wrap gap-2">
+                        <span class="badge bg-warning text-dark">Python</span>
+                        <span class="badge bg-primary">Flask</span>
+                        <span class="badge bg-info text-dark">Scikit-Learn</span>
+                        <span class="badge bg-danger">Bootstrap 5</span>
+                        <span class="badge bg-success">NumPy</span>
+                        <span class="badge bg-secondary">Pandas</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Referensi -->
+            <div class="card border-0 shadow-sm" style="border-radius: var(--border-radius);">
+                <div class="card-body p-4">
+                    <h4>📚 Referensi</h4>
+                    <ul class="text-muted">
+                        <li>Dataset: <a href="https://www.kaggle.com/datasets" target="_blank">Crop Recommendation Dataset — Kaggle</a></li>
+                        <li>Algoritma: <em>K-Nearest Neighbors</em> — Cover & Hart (1967)</li>
+                        <li>Framework: <a href="https://flask.palletsprojects.com/" target="_blank">Flask Documentation</a></li>
+                        <li>Scikit-Learn: <a href="https://scikit-learn.org/" target="_blank">scikit-learn.org</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,143 @@
+{% extends 'base.html' %}
+
+{% block title %}Beranda — Sistem Rekomendasi Tanaman{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section text-white text-center py-5">
+    <div class="container position-relative" style="z-index:2;">
+        <div class="py-5">
+            <h1 class="display-3 fw-bold mb-3">Sistem Rekomendasi Tanaman Cerdas</h1>
+            <p class="lead mb-4">Masukkan kondisi tanah & cuaca Anda — KNN akan merekomendasikan tanaman terbaik</p>
+            <div class="d-flex justify-content-center gap-3 mb-4 flex-wrap">
+                <span class="badge bg-light text-dark fs-6 px-3 py-2">2.200 Data Training</span>
+                <span class="badge bg-light text-dark fs-6 px-3 py-2">22 Jenis Tanaman</span>
+                <span class="badge bg-light text-dark fs-6 px-3 py-2">KNN Algorithm</span>
+                <span class="badge bg-light text-dark fs-6 px-3 py-2">Akurasi {{ "%.1f"|format(model_info.accuracy * 100) }}%</span>
+            </div>
+            <a href="{{ url_for('predict') }}" class="btn btn-light btn-lg px-5 py-3 fw-semibold text-success">
+                🌱 Mulai Prediksi
+            </a>
+        </div>
+    </div>
+    <!-- Subtle leaf SVG pattern overlay -->
+    <svg class="position-absolute top-0 start-0 w-100 h-100" viewBox="0 0 1440 600" preserveAspectRatio="none" style="opacity:0.08; z-index:1;">
+        <defs>
+            <pattern id="leaves" x="0" y="0" width="200" height="200" patternUnits="userSpaceOnUse">
+                <path d="M50 100 C 50 50, 100 50, 100 100 C 100 150, 50 150, 50 100 Z" fill="#fff"/>
+                <path d="M150 20 C 150 -20, 190 -20, 190 20 C 190 60, 150 60, 150 20 Z" fill="#fff"/>
+            </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#leaves)"/>
+    </svg>
+</section>
+
+<!-- Fitur Section -->
+<section class="py-5">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold">Mengapa Memilih Sistem Kami?</h2>
+            <p class="text-muted">Teknologi machine learning untuk pertanian yang lebih pintar</p>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card feature-card h-100 p-4 shadow-sm">
+                    <div class="text-center mb-3">
+                        <span class="display-4">🔬</span>
+                    </div>
+                    <h4 class="text-center">Berbasis Data Ilmiah</h4>
+                    <p class="text-muted text-center">Dilatih dengan 2.200 sampel tanah nyata dari Kaggle Crop Recommendation Dataset</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card feature-card h-100 p-4 shadow-sm">
+                    <div class="text-center mb-3">
+                        <span class="display-4">⚡</span>
+                    </div>
+                    <h4 class="text-center">Prediksi Instan</h4>
+                    <p class="text-muted text-center">Algoritma KNN memberikan hasil rekomendasi secara real-time dalam hitungan detik</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card feature-card h-100 p-4 shadow-sm">
+                    <div class="text-center mb-3">
+                        <span class="display-4">🎯</span>
+                    </div>
+                    <h4 class="text-center">Akurasi Tinggi</h4>
+                    <p class="text-muted text-center">Parameter tuning otomatis memilih nilai K terbaik dengan cross-validation</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Cara Kerja -->
+<section class="py-5 bg-white">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold">Cara Kerja Sistem</h2>
+            <p class="text-muted">4 langkah sederhana untuk mendapatkan rekomendasi tanaman</p>
+        </div>
+        <div class="row g-4 text-center">
+            <div class="col-md-3">
+                <div class="p-3">
+                    <div class="display-4 mb-2">📝</div>
+                    <h5>1. Input Data</h5>
+                    <p class="text-muted">Masukkan nilai N, P, K, suhu, kelembaban, pH, dan curah hujan</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="p-3">
+                    <div class="display-4 mb-2">📊</div>
+                    <h5>2. Normalisasi</h5>
+                    <p class="text-muted">Data diskalakan menggunakan MinMaxScaler untuk standarisasi</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="p-3">
+                    <div class="display-4 mb-2">🔍</div>
+                    <h5>3. KNN Klasifikasi</h5>
+                    <p class="text-muted">Algoritma mencari K tetangga terdekat berdasarkan jarak Euclidean</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="p-3">
+                    <div class="display-4 mb-2">🌿</div>
+                    <h5>4. Rekomendasi</h5>
+                    <p class="text-muted">Sistem menampilkan tanaman terbaik beserta tingkat keyakinan</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Tanaman Section -->
+<section class="py-5">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold">22 Jenis Tanaman yang Dikenali</h2>
+            <p class="text-muted">Sistem dapat merekomendasikan berbagai jenis tanaman Holtikultura dan Tanaman Pangan</p>
+        </div>
+        <div class="row g-3 justify-content-center">
+            {% set crops = [
+                ('rice','Padi'), ('maize','Jagung'), ('chickpea','Kacang Arab'), ('kidneybeans','Kacang Merah'),
+                ('pigeonpeas','Kacang Gude'), ('mothbeans','Kacang Moth'), ('mungbean','Kacang Hijau'),
+                ('blackgram','Kacang Hitam'), ('lentil','Lentil'), ('pomegranate','Delima'), ('banana','Pisang'),
+                ('mango','Mangga'), ('grapes','Anggur'), ('watermelon','Semangka'), ('muskmelon','Melon'),
+                ('apple','Apel'), ('orange','Jeruk'), ('papaya','Pepaya'), ('coconut','Kelapa'),
+                ('cotton','Kapas'), ('jute','Jute/Goni'), ('coffee','Kopi')
+            ] %}
+            {% for key, nama in crops %}
+            <div class="col-6 col-sm-4 col-md-3 col-lg-2">
+                <div class="card border-0 shadow-sm text-center py-3 h-100">
+                    <div class="card-body">
+                        <div class="display-6">{{ CROP_INFO[key].emoji if key in CROP_INFO else '🌿' }}</div>
+                        <h6 class="card-title mt-2 mb-0">{{ nama }}</h6>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

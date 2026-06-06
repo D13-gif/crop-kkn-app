@@ -1,0 +1,189 @@
+{% extends 'base.html' %}
+
+{% block title %}Prediksi — Sistem Rekomendasi Tanaman{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="text-center mb-5">
+        <h2 class="fw-bold">Prediksi Jenis Tanaman</h2>
+        <p class="text-muted">Masukkan kondisi lahan Anda, dan sistem akan merekomendasikan tanaman terbaik</p>
+    </div>
+
+    <div class="row g-5">
+        <!-- Kolom Kiri - Form Input -->
+        <div class="col-lg-6">
+            <div class="card shadow-sm border-0" style="border-radius: var(--border-radius);">
+                <div class="card-body p-4">
+                    <h4 class="mb-4">📋 Masukkan Data Kondisi Lahan</h4>
+
+                    <form method="POST" action="/predict" novalidate>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label for="N" class="form-label fw-semibold">🌿 Nitrogen (N)</label>
+                                <div class="input-group">
+                                    <input type="number" class="form-control" id="N" name="N" value="{{ input_data.get('N', '') }}"
+                                           placeholder="contoh: 90" min="0" max="200" step="1" required>
+                                    <span class="input-group-text">mg/kg</span>
+                                </div>
+                                <div class="form-text text-muted">Kadar nitrogen dalam tanah (0–200)</div>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="P" class="form-label fw-semibold">🌿 Fosfor (P)</label>
+                                <div class="input-group">
+                                    <input type="number" class="form-control" id="P" name="P" value="{{ input_data.get('P', '') }}"
+                                           placeholder="contoh: 42" min="0" max="200" step="1" required>
+                                    <span class="input-group-text">mg/kg</span>
+                                </div>
+                                <div class="form-text text-muted">Kadar fosfor dalam tanah (0–200)</div>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="K" class="form-label fw-semibold">🌿 Kalium (K)</label>
+                                <div class="input-group">
+                                    <input type="number" class="form-control" id="K" name="K" value="{{ input_data.get('K', '') }}"
+                                           placeholder="contoh: 43" min="0" max="250" step="1" required>
+                                    <span class="input-group-text">mg/kg</span>
+                                </div>
+                                <div class="form-text text-muted">Kadar kalium dalam tanah (0–250)</div>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="temperature" class="form-label fw-semibold">🌡️ Suhu Udara</label>
+                                <div class="input-group">
+                                    <input type="number" class="form-control" id="temperature" name="temperature" value="{{ input_data.get('temperature', '') }}"
+                                           placeholder="contoh: 25.5" min="0" max="60" step="0.01" required>
+                                    <span class="input-group-text">°C</span>
+                                </div>
+                                <div class="form-text text-muted">Suhu udara rata-rata (0–60°C)</div>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="humidity" class="form-label fw-semibold">💧 Kelembaban</label>
+                                <div class="input-group">
+                                    <input type="number" class="form-control" id="humidity" name="humidity" value="{{ input_data.get('humidity', '') }}"
+                                           placeholder="contoh: 80.0" min="0" max="100" step="0.01" required>
+                                    <span class="input-group-text">%</span>
+                                </div>
+                                <div class="form-text text-muted">Kelembaban udara relatif (0–100%)</div>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="ph" class="form-label fw-semibold">🧪 Tingkat pH Tanah</label>
+                                <div class="input-group">
+                                    <input type="number" class="form-control" id="ph" name="ph" value="{{ input_data.get('ph', '') }}"
+                                           placeholder="contoh: 6.5" min="0" max="14" step="0.01" required>
+                                    <span class="input-group-text">pH</span>
+                                </div>
+                                <div class="form-text text-muted">Tingkat keasaman tanah (0–14)</div>
+                            </div>
+                            <div class="col-12">
+                                <label for="rainfall" class="form-label fw-semibold">🌧️ Curah Hujan</label>
+                                <div class="input-group">
+                                    <input type="number" class="form-control" id="rainfall" name="rainfall" value="{{ input_data.get('rainfall', '') }}"
+                                           placeholder="contoh: 200.0" min="0" max="500" step="0.01" required>
+                                    <span class="input-group-text">mm</span>
+                                </div>
+                                <div class="form-text text-muted">Curah hujan tahunan dalam mm (0–500)</div>
+                            </div>
+                        </div>
+
+                        <div class="d-grid gap-2 mt-4">
+                            <button type="submit" class="btn btn-primary-custom btn-lg py-3 fw-semibold text-white">
+                                🔍 Analisis & Rekomendasikan
+                            </button>
+                            <button type="reset" class="btn btn-outline-secondary">
+                                ↩ Reset Form
+                            </button>
+                        </div>
+                    </form>
+
+                    <!-- Tombol Quick Fill -->
+                    <div class="d-flex gap-2 flex-wrap mb-3 mt-3">
+                        <small class="text-muted w-100">Coba data contoh:</small>
+                        <button type="button" class="btn btn-sm btn-outline-success"
+                            onclick="fillForm(90,42,43,20.8,82.0,6.5,202.9)">🌾 Padi</button>
+                        <button type="button" class="btn btn-sm btn-outline-success"
+                            onclick="fillForm(71,54,16,22.6,63.7,5.7,87.8)">🌽 Jagung</button>
+                        <button type="button" class="btn btn-sm btn-outline-success"
+                            onclick="fillForm(24,128,196,22.8,90.7,5.5,110.4)">🍎 Apel</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Kolom Kanan - Hasil Prediksi -->
+        <div class="col-lg-6">
+            {% if result %}
+            <div class="result-card">
+                <!-- Card Utama Hasil -->
+                <div class="card border-0 shadow mb-4" style="background: linear-gradient(135deg, #1a5c38 0%, #2d8653 100%); border-radius: var(--border-radius);">
+                    <div class="card-body text-center text-white p-5">
+                        <div style="font-size: 4rem;">{{ result.info.emoji }}</div>
+                        <h2 class="mt-2 fw-bold">{{ result.info.name_id }}</h2>
+                        <p class="text-white-50">{{ result.crop | title }}</p>
+                        <p class="mb-0">{{ result.info.desc }}</p>
+                    </div>
+                </div>
+
+                <!-- Top 3 Rekomendasi -->
+                <div class="card shadow-sm border-0 mb-4" style="border-radius: var(--border-radius);">
+                    <div class="card-body p-4">
+                        <h6 class="fw-bold mb-3">🏆 Top 3 Rekomendasi</h6>
+                        {% for item in result.top3 %}
+                        <div class="mb-2">
+                            <div class="d-flex justify-content-between">
+                                <span>{{ item.info.emoji }} {{ item.info.name_id }}</span>
+                                <span class="fw-bold">{{ item.probability }}%</span>
+                            </div>
+                            <div class="progress" style="height: 8px;">
+                                <div class="progress-bar" style="width: {{ item.probability }}%;"></div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <!-- Info Model -->
+                <div class="card shadow-sm border-0" style="border-radius: var(--border-radius);">
+                    <div class="card-body p-4">
+                        <div class="row text-center">
+                            <div class="col-4">
+                                <small class="text-muted">Nilai K</small>
+                                <div class="fw-bold text-success">{{ model_info.best_k }}</div>
+                            </div>
+                            <div class="col-4">
+                                <small class="text-muted">Akurasi Model</small>
+                                <div class="fw-bold text-success">{{ "%.1f"|format(model_info.accuracy * 100) }}%</div>
+                            </div>
+                            <div class="col-4">
+                                <small class="text-muted">Metrik</small>
+                                <div class="fw-bold text-success">Euclidean</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% elif error %}
+            <div class="alert alert-danger">
+                <strong>⚠️ Error:</strong> {{ error }}
+            </div>
+            {% else %}
+            <div class="text-center text-muted p-5">
+                <div style="font-size: 5rem;">🌱</div>
+                <p>Masukkan data kondisi lahan di sebelah kiri untuk mendapatkan rekomendasi tanaman.</p>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+function fillForm(n, p, k, temp, hum, ph, rain) {
+  document.getElementById('N').value = n;
+  document.getElementById('P').value = p;
+  document.getElementById('K').value = k;
+  document.getElementById('temperature').value = temp;
+  document.getElementById('humidity').value = hum;
+  document.getElementById('ph').value = ph;
+  document.getElementById('rainfall').value = rain;
+}
+</script>
+{% endblock %}

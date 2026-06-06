@@ -1,0 +1,61 @@
+/* static/css/style.css */
+
+/* Hero gradient background */
+.hero-section {
+    background: linear-gradient(135deg, #1a5c38 0%, #2d8653 50%, #1a5c38 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Card hover effect */
+.feature-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: none;
+    border-radius: 16px;
+}
+.feature-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 40px rgba(26,92,56,0.15);
+}
+
+/* Result card animation */
+.result-card {
+    animation: fadeInUp 0.5s ease forwards;
+}
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Progress bar custom */
+.progress-bar {
+    background-color: #1a5c38;
+    border-radius: 8px;
+}
+
+/* Input group styling */
+.input-group-text {
+    background-color: #f0f5f2;
+    border-color: #c8ddd1;
+    color: #1a5c38;
+    font-weight: 600;
+}
+
+/* Navbar brand */
+.navbar-brand {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 1.4rem;
+}
+
+/* Monospace helper */
+.font-monospace {
+    font-family: 'Courier New', Courier, monospace;
+}
+
+/* Responsive spacing adjustments */
+@media (max-width: 576px) {
+    .hero-section h1 { font-size: 1.8rem; }
+    .hero-section .lead { font-size: 1rem; }
+    .display-4 { font-size: 2rem; }
+}
